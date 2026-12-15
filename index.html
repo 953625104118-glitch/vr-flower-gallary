@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>VR Flower Gallery</title>
+<script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+<script>
+AFRAME.registerComponent('flower-select',{schema:{name:{type:'string'},model:{type:'selector'},sound:{type:'selector'}},init:function(){this.el.addEventListener('click',()=>{
+ document.querySelector('#infoText').setAttribute('value','You selected: '+this.data.name.toUpperCase());
+ document.querySelectorAll('.flower-model').forEach(m=>m.setAttribute('visible',false));
+ if(this.data.model)this.data.model.setAttribute('visible',true);
+ document.querySelectorAll('[sound]').forEach(s=>{if(s.components.sound&&s.components.sound.isPlaying)s.components.sound.stopSound();});
+ if(this.data.sound&&this.data.sound.components.sound)this.data.sound.components.sound.playSound();
+ });}});
+AFRAME.registerComponent('thumbstick-turn',{schema:{speed:{type:'number',default:2}},init:function(){this.el.addEventListener('thumbstickmoved',e=>{if(Math.abs(e.detail.x)>.2){const r=document.querySelector('#rig');let rot=r.getAttribute('rotation');rot.y-=e.detail.x*this.data.speed;r.setAttribute('rotation',rot);}});}});
+</script><style>body{margin:0}#help{position:fixed;z-index:5;left:12px;bottom:12px;background:#39283ddd;color:white;padding:10px 14px;border-radius:12px;font:14px Arial;line-height:1.45}</style></head><body>
+<div id="help"><b>VR Flower Gallery</b><br>Mouse: click a flower • Keyboard: W/A/S/D<br>VR: point either controller laser and press trigger.<br>Select a flower to show its 3D model and hear its name.</div>
+<a-scene background="color:#fff2f8" cursor="rayOrigin: mouse"><a-assets>    <img id="rose" src="images/rose.jpg">
+    <img id="sunflower" src="images/sunflower.jpg">
+    <img id="tulip" src="images/tulip.jpg">
+    <img id="daisy" src="images/daisy.jpg">
+    <img id="orchid" src="images/orchid.jpg">
+    <img id="lily" src="images/lily.jpg">
+    <img id="lavender" src="images/lavender.jpg">
+    <img id="hibiscus" src="images/hibiscus.jpg">
+    <a-asset-item id="roseModel" src="models/rose.glb"></a-asset-item>
+    <a-asset-item id="sunflowerModel" src="models/sunflower.glb"></a-asset-item>
+    <a-asset-item id="tulipModel" src="models/tulip.glb"></a-asset-item>
+    <a-asset-item id="daisyModel" src="models/daisy.glb"></a-asset-item>
+    <a-asset-item id="orchidModel" src="models/orchid.glb"></a-asset-item>
+    <a-asset-item id="lilyModel" src="models/lily.glb"></a-asset-item>
+    <a-asset-item id="lavenderModel" src="models/lavender.glb"></a-asset-item>
+    <a-asset-item id="hibiscusModel" src="models/hibiscus.glb"></a-asset-item>
+    <audio id="roseAudio" src="sounds/rose.mp3"></audio>
+    <audio id="sunflowerAudio" src="sounds/sunflower.mp3"></audio>
+    <audio id="tulipAudio" src="sounds/tulip.mp3"></audio>
+    <audio id="daisyAudio" src="sounds/daisy.mp3"></audio>
+    <audio id="orchidAudio" src="sounds/orchid.mp3"></audio>
+    <audio id="lilyAudio" src="sounds/lily.mp3"></audio>
+    <audio id="lavenderAudio" src="sounds/lavender.mp3"></audio>
+    <audio id="hibiscusAudio" src="sounds/hibiscus.mp3"></audio></a-assets>
+<a-sky color="#fff2f8"></a-sky>
+<a-entity id="rig" position="0 0 3" wasd-controls><a-entity camera look-controls position="0 1.6 0"></a-entity>
+<a-entity laser-controls="hand:left" raycaster="objects:.clickable" thumbstick-turn></a-entity><a-entity laser-controls="hand:right" raycaster="objects:.clickable" thumbstick-turn></a-entity></a-entity>
+<a-entity light="type:ambient;intensity:0.8"></a-entity><a-entity light="type:directional;intensity:0.9" position="-3 6 4"></a-entity>
+<a-plane position="0 -0.05 0" rotation="-90 0 0" width="14" height="14" color="#b8d9ad"></a-plane>
+<a-plane position="0 2 -7" width="14" height="6" color="#f4c7db"></a-plane><a-plane position="-7 2 0" rotation="0 90 0" width="14" height="6" color="#f9dce8"></a-plane><a-plane position="7 2 0" rotation="0 -90 0" width="14" height="6" color="#f9dce8"></a-plane><a-plane position="0 5 0" rotation="90 0 0" width="14" height="14" color="#fff8e8"></a-plane>
+<a-text value="WELCOME TO THE FLOWER GALLERY" position="0 4.35 -6.9" align="center" width="13" color="#71335b"></a-text>
+<a-text id="infoText" value="Click a flower to see its 3D model and hear its name" position="0 3.8 -6.9" align="center" width="12" color="#71335b"></a-text>
+  <a-entity id="roseModel" class="flower-model" gltf-model="#roseModel" position="0 0.15 -2.5" scale="1.15 1.15 1.15" visible="false"
+    animation="property: rotation; dur: 16000; loop: true; to: 0 360 0"
+    animation__float="property: position; dir: alternate; dur: 2200; loop: true; to: 0 0.35 -2.5"></a-entity>
+  <a-entity id="roseSound" sound="src: #roseAudio"></a-entity>
+  <a-entity id="sunflowerModel" class="flower-model" gltf-model="#sunflowerModel" position="0 0.15 -2.5" scale="1.15 1.15 1.15" visible="false"
+    animation="property: rotation; dur: 16000; loop: true; to: 0 360 0"
+    animation__float="property: position; dir: alternate; dur: 2200; loop: true; to: 0 0.35 -2.5"></a-entity>
+  <a-entity id="sunflowerSound" sound="src: #sunflowerAudio"></a-entity>
+  <a-entity id="tulipModel" class="flower-model" gltf-model="#tulipModel" position="0 0.15 -2.5" scale="1.15 1.15 1.15" visible="false"
+    animation="property: rotation; dur: 16000; loop: true; to: 0 360 0"
+    animation__float="property: position; dir: alternate; dur: 2200; loop: true; to: 0 0.35 -2.5"></a-entity>
+  <a-entity id="tulipSound" sound="src: #tulipAudio"></a-entity>
+  <a-entity id="daisyModel" class="flower-model" gltf-model="#daisyModel" position="0 0.15 -2.5" scale="1.15 1.15 1.15" visible="false"
+    animation="property: rotation; dur: 16000; loop: true; to: 0 360 0"
+    animation__float="property: position; dir: alternate; dur: 2200; loop: true; to: 0 0.35 -2.5"></a-entity>
+  <a-entity id="daisySound" sound="src: #daisyAudio"></a-entity>
+  <a-entity id="orchidModel" class="flower-model" gltf-model="#orchidModel" position="0 0.15 -2.5" scale="1.15 1.15 1.15" visible="false"
+    animation="property: rotation; dur: 16000; loop: true; to: 0 360 0"
+    animation__float="property: position; dir: alternate; dur: 2200; loop: true; to: 0 0.35 -2.5"></a-entity>
+  <a-entity id="orchidSound" sound="src: #orchidAudio"></a-entity>
+  <a-entity id="lilyModel" class="flower-model" gltf-model="#lilyModel" position="0 0.15 -2.5" scale="1.15 1.15 1.15" visible="false"
+    animation="property: rotation; dur: 16000; loop: true; to: 0 360 0"
+    animation__float="property: position; dir: alternate; dur: 2200; loop: true; to: 0 0.35 -2.5"></a-entity>
+  <a-entity id="lilySound" sound="src: #lilyAudio"></a-entity>
+  <a-entity id="lavenderModel" class="flower-model" gltf-model="#lavenderModel" position="0 0.15 -2.5" scale="1.15 1.15 1.15" visible="false"
+    animation="property: rotation; dur: 16000; loop: true; to: 0 360 0"
+    animation__float="property: position; dir: alternate; dur: 2200; loop: true; to: 0 0.35 -2.5"></a-entity>
+  <a-entity id="lavenderSound" sound="src: #lavenderAudio"></a-entity>
+  <a-entity id="hibiscusModel" class="flower-model" gltf-model="#hibiscusModel" position="0 0.15 -2.5" scale="1.15 1.15 1.15" visible="false"
+    animation="property: rotation; dur: 16000; loop: true; to: 0 360 0"
+    animation__float="property: position; dir: alternate; dur: 2200; loop: true; to: 0 0.35 -2.5"></a-entity>
+  <a-entity id="hibiscusSound" sound="src: #hibiscusAudio"></a-entity>
+  <a-plane class="clickable" src="#rose" position="-4.8 1.65 -6.94" width="1.25" height="1.35"
+    flower-select="name: rose; model: #roseModel; sound: #roseSound"></a-plane>
+  <a-text value="ROSE" position="-4.8 0.85 -6.9" align="center" width="3.5" color="#71335b"></a-text>  <a-plane class="clickable" src="#sunflower" position="-3.4 1.65 -6.94" width="1.25" height="1.35"
+    flower-select="name: sunflower; model: #sunflowerModel; sound: #sunflowerSound"></a-plane>
+  <a-text value="SUNFLOWER" position="-3.4 0.85 -6.9" align="center" width="3.5" color="#71335b"></a-text>  <a-plane class="clickable" src="#tulip" position="-2 1.65 -6.94" width="1.25" height="1.35"
+    flower-select="name: tulip; model: #tulipModel; sound: #tulipSound"></a-plane>
+  <a-text value="TULIP" position="-2 0.85 -6.9" align="center" width="3.5" color="#71335b"></a-text>  <a-plane class="clickable" src="#daisy" position="-0.6 1.65 -6.94" width="1.25" height="1.35"
+    flower-select="name: daisy; model: #daisyModel; sound: #daisySound"></a-plane>
+  <a-text value="DAISY" position="-0.6 0.85 -6.9" align="center" width="3.5" color="#71335b"></a-text>  <a-plane class="clickable" src="#orchid" position="0.8 1.65 -6.94" width="1.25" height="1.35"
+    flower-select="name: orchid; model: #orchidModel; sound: #orchidSound"></a-plane>
+  <a-text value="ORCHID" position="0.8 0.85 -6.9" align="center" width="3.5" color="#71335b"></a-text>  <a-plane class="clickable" src="#lily" position="2.2 1.65 -6.94" width="1.25" height="1.35"
+    flower-select="name: lily; model: #lilyModel; sound: #lilySound"></a-plane>
+  <a-text value="LILY" position="2.2 0.85 -6.9" align="center" width="3.5" color="#71335b"></a-text>  <a-plane class="clickable" src="#lavender" position="3.6 1.65 -6.94" width="1.25" height="1.35"
+    flower-select="name: lavender; model: #lavenderModel; sound: #lavenderSound"></a-plane>
+  <a-text value="LAVENDER" position="3.6 0.85 -6.9" align="center" width="3.5" color="#71335b"></a-text>  <a-plane class="clickable" src="#hibiscus" position="5 1.65 -6.94" width="1.25" height="1.35"
+    flower-select="name: hibiscus; model: #hibiscusModel; sound: #hibiscusSound"></a-plane>
+  <a-text value="HIBISCUS" position="5 0.85 -6.9" align="center" width="3.5" color="#71335b"></a-text>
+</a-scene></body></html>
